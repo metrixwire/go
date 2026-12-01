@@ -157,6 +157,9 @@ func (t *trace) toMap() map[string]any {
 		spans = append(spans, m)
 	}
 	meta := map[string]any{}
+	if info.status > 0 {
+		meta["statusCode"] = info.status
+	}
 	if mb := info.memoryMb; mb > 0 {
 		meta["memoryMb"] = mb
 	}
