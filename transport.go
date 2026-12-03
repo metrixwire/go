@@ -123,7 +123,11 @@ func (tp *transport) send(batch []*trace, deadline time.Time) (ok bool) {
 	for _, t := range batch {
 		payload = append(payload, t.toMap())
 	}
-	body, err := json.Marshal(map[string]any{"traces": payload})
+	envelope := map[string]any{"traces": payload}
+	if tp.cfg.environment != "" {
+		envelope["environment"] = tp.cfg.environment
+	}
+	body, err := json.Marshal(envelope)
 	if err != nil {
 		return true
 	}

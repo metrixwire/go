@@ -19,7 +19,7 @@ import (
 )
 
 // Version is the SDK version, kept in lockstep with every other MetrixWire SDK.
-const Version = "1.5.2"
+const Version = "1.6.0"
 
 const modulePath = "github.com/metrixwire/go"
 

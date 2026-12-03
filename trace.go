@@ -32,7 +32,8 @@ type trace struct {
 	exception  map[string]any
 	finished   bool
 	info       finishInfo
-	gid        uint64 // goroutine bound by a hook.Start entry point
+	gid        uint64         // goroutine bound by a hook.Start entry point
+	visitor    map[string]any // raw request facts; the collector turns them into visitor info
 }
 
 func newTrace(method string) *trace {
@@ -168,6 +169,9 @@ func (t *trace) toMap() map[string]any {
 	}
 	if t.exception != nil {
 		meta["exception"] = t.exception
+	}
+	if t.visitor != nil {
+		meta["visitor"] = t.visitor
 	}
 	out := map[string]any{
 		"route":      t.route,

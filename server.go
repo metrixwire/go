@@ -26,6 +26,9 @@ func serveHTTP(w http.ResponseWriter, r *http.Request, next func(http.ResponseWr
 		return
 	}
 	t := newTrace(r.Method)
+	if sdk.cfg.visitor {
+		t.visitor = visitorFromRequest(r)
+	}
 	r = r.WithContext(withTrace(r.Context(), t))
 	rw := &responseWriter{ResponseWriter: w}
 	gid := bindGoroutine(t)

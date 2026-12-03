@@ -22,6 +22,10 @@ type config struct {
 	apiKey   string
 	endpoint string
 	enabled  bool
+	// environment labels where this app runs (METRIXWIRE_ENVIRONMENT): free-form.
+	environment string
+	// visitor forwards request context (METRIXWIRE_VISITOR=off disables it).
+	visitor bool
 }
 
 func loadConfig() config {
@@ -30,6 +34,9 @@ func loadConfig() config {
 		apiKey:   key,
 		endpoint: normalizeEndpoint(os.Getenv("METRIXWIRE_ENDPOINT")),
 		enabled:  parseBool(os.Getenv("METRIXWIRE_ENABLED"), true) && key != "",
+
+		environment: truncate(strings.TrimSpace(os.Getenv("METRIXWIRE_ENVIRONMENT")), 64),
+		visitor:     parseBool(os.Getenv("METRIXWIRE_VISITOR"), true),
 	}
 }
 
@@ -54,4 +61,11 @@ func parseBool(v string, def bool) bool {
 		return false
 	}
 	return def
+}
+
+func truncate(s string, n int) string {
+	if len(s) > n {
+		return s[:n]
+	}
+	return s
 }

@@ -19,7 +19,6 @@ and `test` are instrumented; every other subcommand is passed straight through.
 
 ```bash
 export METRIXWIRE_KEY=mw_your_key
-export METRIXWIRE_ENDPOINT=https://metrixwire.com   # optional; /ingest is appended
 
 metrixwire-go run .                # instead of: go run .
 metrixwire-go build -o app ./cmd/server
@@ -101,8 +100,10 @@ Using both is harmless: nothing is recorded twice.
 | Env var | Default | Meaning |
 |---|---|---|
 | `METRIXWIRE_KEY` | *(none)* | Your project API key. **Required** — without it the SDK stays disabled (with a warning). |
-| `METRIXWIRE_ENDPOINT` | `https://metrixwire.com/ingest` | Ingest URL. A base URL is fine — `/ingest` is appended if missing. |
+| `METRIXWIRE_ENDPOINT` | `https://metrixwire.com/ingest` | Ingest URL. A base URL is fine — `/ingest` is appended if missing. Only needed for a self-hosted instance — the default is MetrixWire. |
 | `METRIXWIRE_ENABLED` | `true` | Master switch. Set to `false` to disable entirely. |
+| `METRIXWIRE_ENVIRONMENT` | *(none)* | Free-form label for where the app runs (`production`, `staging`, a client's name…). Data and issues are then kept per environment. |
+| `METRIXWIRE_VISITOR` | `on` | Set to `off` to stop forwarding visitor details (device, language, location headers). The IP address is never stored. |
 | `METRIXWIRE_INSTRUMENT` | *(on)* | `off` makes `metrixwire-go` run plain `go`. |
 | `METRIXWIRE_GO_DEBUG` | *(unset)* | Set to `1` to print which packages were instrumented. |
 
